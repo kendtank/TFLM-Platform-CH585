@@ -6,6 +6,7 @@
 void CDC_Init(void);
 void CDC_Deinit(void);
 int CDC_IsReady(void);
+int CDC_IsTerminalOpen(void);
 int CDC_Send(const uint8_t *buf, uint16_t len);
 
 #endif

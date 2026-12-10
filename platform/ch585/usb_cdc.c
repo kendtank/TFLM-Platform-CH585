@@ -11,6 +11,7 @@ static uint8_t EP2Buf[128] __attribute__((aligned(4)));
 static uint8_t EP3Buf[128] __attribute__((aligned(4)));
 
 static volatile uint8_t cdc_configured = 0;
+static volatile uint8_t cdc_dtr;
 static volatile uint8_t ep1_in_idle = 1;
 
 static uint8_t line_coding[7] = {0x00, 0xC2, 0x01, 0x00, 0x00, 0x00, 0x08};
@@ -110,6 +111,7 @@ static void CDC_Setup(void)
         }
         else if(req == 0x22)
         {
+            cdc_dtr = pSetupReqPak->wValue & 1;
             EP0_Status();
         }
         else
@@ -195,6 +197,7 @@ static void CDC_Setup(void)
             else
             {
                 cdc_configured = 0;
+                cdc_dtr = 0;
                 R8_UEP1_CTRL = RB_UEP_AUTO_TOG | UEP_R_RES_NAK | UEP_T_RES_NAK;
             }
             EP0_Status();
@@ -287,6 +290,7 @@ void USB_IRQHandler(void)
     {
         R8_USB_DEV_AD = 0;
         cdc_configured = 0;
+        cdc_dtr = 0;
         ep1_in_idle = 1;
         ep0_tx_len = 0;
         ep0_out_pending = 0;
@@ -312,6 +316,7 @@ void CDC_Init(void)
     pEP3_RAM_Addr = EP3Buf;
 
     cdc_configured = 0;
+    cdc_dtr = 0;
     ep1_in_idle = 1;
     ep0_tx_len = 0;
     ep0_out_pending = 0;
@@ -325,6 +330,11 @@ int CDC_IsReady(void)
     return cdc_configured ? 1 : 0;
 }
 
+int CDC_IsTerminalOpen(void)
+{
+    return cdc_configured && cdc_dtr;
+}
+
 void CDC_Deinit(void)
 {
     PFIC_DisableIRQ(USB_IRQn);
@@ -336,6 +346,7 @@ void CDC_Deinit(void)
     R8_USB_CTRL = 0;
     R8_USB_INT_FG = 0xff;
     cdc_configured = 0;
+    cdc_dtr = 0;
     ep1_in_idle = 1;
 }
 
