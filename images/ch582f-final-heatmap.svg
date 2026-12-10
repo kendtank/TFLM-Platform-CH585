@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 537" role="img" aria-labelledby="title">
+<title id="title">CH582F 自定义 INT8 模型热力图</title>
+<rect width="540" height="537" fill="#fff"/>
+<g font-family="sans-serif" fill="#172036" font-size="15">
+<text x="24" y="40" font-size="23" font-weight="bold">CH582F 自定义 INT8 模型热力图</text>
+<text x="24" y="68">第 2–6 轮均值 · ms · 颜色越深越慢</text>
+<text x="24" y="104">节点 / 算子</text>
+<text x="24" y="133">整轮 Invoke</text>
+<text x="298" y="104" text-anchor="middle">Final</text>
+<text x="298" y="133" text-anchor="middle" font-weight="bold">410.674</text>
+<text x="24" y="163">02  CONV_2D</text>
+<g><title>Final · 节点 2: 120.456 ms · 占 Invoke 29.33%</title>
+<rect x="230" y="144" width="136" height="27" rx="4" fill="#2164a7" opacity="0.430"/>
+<text x="298" y="163" text-anchor="middle">120.456</text></g>
+<text x="24" y="195">00  CONV_2D</text>
+<g><title>Final · 节点 0: 103.221 ms · 占 Invoke 25.13%</title>
+<rect x="230" y="176" width="136" height="27" rx="4" fill="#2164a7" opacity="0.376"/>
+<text x="298" y="195" text-anchor="middle">103.221</text></g>
+<text x="24" y="227">04  CONV_2D</text>
+<g><title>Final · 节点 4: 64.180 ms · 占 Invoke 15.63%</title>
+<rect x="230" y="208" width="136" height="27" rx="4" fill="#2164a7" opacity="0.252"/>
+<text x="298" y="227" text-anchor="middle">64.180</text></g>
+<text x="24" y="259">01  DEPTHWISE_CONV_2D</text>
+<g><title>Final · 节点 1: 48.423 ms · 占 Invoke 11.79%</title>
+<rect x="230" y="240" width="136" height="27" rx="4" fill="#2164a7" opacity="0.203"/>
+<text x="298" y="259" text-anchor="middle">48.423</text></g>
+<text x="24" y="291">06  CONV_2D</text>
+<g><title>Final · 节点 6: 34.228 ms · 占 Invoke 8.33%</title>
+<rect x="230" y="272" width="136" height="27" rx="4" fill="#2164a7" opacity="0.158"/>
+<text x="298" y="291" text-anchor="middle">34.228</text></g>
+<text x="24" y="323">03  DEPTHWISE_CONV_2D</text>
+<g><title>Final · 节点 3: 25.477 ms · 占 Invoke 6.20%</title>
+<rect x="230" y="304" width="136" height="27" rx="4" fill="#2164a7" opacity="0.130"/>
+<text x="298" y="323" text-anchor="middle">25.477</text></g>
+<text x="24" y="355">05  DEPTHWISE_CONV_2D</text>
+<g><title>Final · 节点 5: 10.937 ms · 占 Invoke 2.66%</title>
+<rect x="230" y="336" width="136" height="27" rx="4" fill="#2164a7" opacity="0.085"/>
+<text x="298" y="355" text-anchor="middle">10.937</text></g>
+<text x="24" y="387">08  FULLY_CONNECTED</text>
+<g><title>Final · 节点 8: 2.047 ms · 占 Invoke 0.50%</title>
+<rect x="230" y="368" width="136" height="27" rx="4" fill="#2164a7" opacity="0.056"/>
+<text x="298" y="387" text-anchor="middle">2.047</text></g>
+<text x="24" y="419">07  MEAN</text>
+<g><title>Final · 节点 7: 1.377 ms · 占 Invoke 0.34%</title>
+<rect x="230" y="400" width="136" height="27" rx="4" fill="#2164a7" opacity="0.054"/>
+<text x="298" y="419" text-anchor="middle">1.377</text></g>
+<text x="24" y="451">09  FULLY_CONNECTED</text>
+<g><title>Final · 节点 9: 0.127 ms · 占 Invoke 0.03%</title>
+<rect x="230" y="432" width="136" height="27" rx="4" fill="#2164a7" opacity="0.050"/>
+<text x="298" y="451" text-anchor="middle">0.127</text></g>
+<text x="24" y="483">10  LOGISTIC</text>
+<g><title>Final · 节点 10: 0.097 ms · 占 Invoke 0.02%</title>
+<rect x="230" y="464" width="136" height="27" rx="4" fill="#2164a7" opacity="0.050"/>
+<text x="298" y="483" text-anchor="middle">0.097</text></g>
+<text x="24" y="516">Final: c4-depthwise-pair-profile.log</text>
+</g>
+</svg>

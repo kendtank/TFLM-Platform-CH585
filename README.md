@@ -78,12 +78,12 @@ B 配置的优化内核比 baseline 快约 8.8%。`bxw` 比 `b` 仅快 92 µs，
 | CH585，优化内核真实 Log-Mel 基准 | 78 MHz | **459.978 ms** | 随机权重，10 段输入平均；无逐节点 profiler |
 | ESP32-C3，同模型 | 160 MHz | **32.5ms** | 推理计时含输入复制；数据由用户提供，仓库未归档原始日志和完整环境配置 |
 
-CH582F 最终热力图来自 60 MHz、GCC 8.2.0、`-O2` 的第 2–6 轮节点均值。图中标注的整网关闭 profiler 中位数为 409.442 ms；独立 profiler 固件的均值为 410.674 ms。
+CH582F 最终热力图来自 60 MHz、GCC 8.2.0、`-O2` 的第 2–6 轮节点均值。图中标注的整轮 Invoke 均值为 410.674 ms。关闭 profiler 后单独测得的整网中位数为 409.442 ms。
 
 | CH582F：最终采用方案 | CH585M：最终优化配置 |
 |---|---|
-| <img src="images/ch582f-final-heatmap.png" alt="CH582F 最终优化方案热力图" width="100%"> | <img src="images/optimized_heatmap.svg" alt="CH585M 最终优化方案热力图" width="100%"> |
-| 60 MHz，关闭 profiler 的整网中位数 409.442 ms | 78 MHz，profiler Invoke 均值约 400.5 ms |
+| <img src="images/ch582f-final-heatmap.svg" alt="CH582F 最终优化方案热力图" width="540"> | <img src="images/optimized_heatmap.svg" alt="CH585M 最终优化方案热力图" width="540"> |
+| 60 MHz，profiler Invoke 均值 410.674 ms | 78 MHz，profiler Invoke 均值 400.533 ms |
 
 从当前数据看，CH585M 的优化方案仍不满足目标性能：在可比的自定义模型量级上仍约 0.4 秒；ESP32-C3 用户记录的推理约 32.5 ms，即使该值包含输入复制，也明显低于 CH585M 的当前实测。由于 CH582F 使用关闭 profiler 的中位数、CH585M 使用 profiler 均值，且 ESP32-C3 的完整计时环境尚未归档，这里不把这些数字换算成精确的芯片倍数。若约 30 ms 是目标量级，下一步应优先评估 CH586/CH587，并用同一模型、输入、编译优化和计时边界做板级复测；换芯片本身不保证达到目标。
 
