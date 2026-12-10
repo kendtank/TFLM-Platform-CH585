@@ -66,7 +66,7 @@ bool Run() {
   MicroPrintf("ch585_deep_opt variant=node2_quant_inline model=random_int8 clock_hz=%lu",
               static_cast<unsigned long>(clock_hz));
 #else
-  MicroPrintf("ch585_deep_opt variant=baseline model=random_int8 clock_hz=%lu",
+  MicroPrintf("ch585_deep_opt variant=all_conv_weight_correction model=random_int8 clock_hz=%lu",
               static_cast<unsigned long>(clock_hz));
 #endif
   if (clock_hz != 78000000) return false;
@@ -85,6 +85,7 @@ bool Run() {
                                          interpreter.arena_used_bytes()));
 
   kernel_set = KernelSet::kCompare;
+  validation_input_name = "quantized_zero";
   FillZeroInput(*input);
   profile_node = 0;
   compared_nodes = 0;
@@ -94,6 +95,7 @@ bool Run() {
   MicroPrintf("validation=pass input=quantized_zero nodes=%u elements=%u",
               compared_nodes, compared_elements);
 
+  validation_input_name = "int8_pattern";
   FillPatternInput(*input);
   profile_node = 0;
   compared_nodes = 0;
@@ -103,11 +105,41 @@ bool Run() {
   MicroPrintf("validation=pass input=int8_pattern nodes=%u elements=%u",
               compared_nodes, compared_elements);
 
+  kernel_set = KernelSet::kReference;
+  FillZeroInput(*input);
+  profile_node = 0;
+  if (interpreter.Invoke() != kTfLiteOk || profile_node != 11) return false;
+  MicroPrintf("warmup=done path=reference run=1 input=quantized_zero");
+  MicroPrintf("reference_node,run,node,op,ticks");
+  MicroPrintf("reference_total,run,tick_hz,invoke_ticks,node_ticks");
+  profile_enabled = true;
+  for (unsigned run = kFirstProfileRun; run <= kLastProfileRun; ++run) {
+    FillZeroInput(*input);
+    profile_node = 0;
+    const uint32_t start = tflite::GetCurrentTimeTicks();
+    const TfLiteStatus status = interpreter.Invoke();
+    const uint32_t invoke_ticks = tflite::GetCurrentTimeTicks() - start;
+    profile_enabled = false;
+    if (status != kTfLiteOk || profile_node != 11) return false;
+    uint64_t subtotal = 0;
+    for (unsigned node = 0; node < 11; ++node) {
+      subtotal += profile_ticks[node];
+      MicroPrintf("reference_node,%u,%u,%s,%lu", run, node,
+                  kProfileOps[node],
+                  static_cast<unsigned long>(profile_ticks[node]));
+    }
+    MicroPrintf("reference_total,%u,%lu,%lu,%lu", run,
+                static_cast<unsigned long>(clock_hz),
+                static_cast<unsigned long>(invoke_ticks),
+                static_cast<unsigned long>(subtotal));
+    profile_enabled = true;
+  }
+
   kernel_set = KernelSet::kOptimized;
   FillZeroInput(*input);
   profile_node = 0;
   if (interpreter.Invoke() != kTfLiteOk || profile_node != 11) return false;
-  MicroPrintf("warmup=done run=1 input=quantized_zero");
+  MicroPrintf("warmup=done path=optimized run=1 input=quantized_zero");
   MicroPrintf("profile_node,run,node,op,ticks");
   MicroPrintf("profile_total,run,tick_hz,invoke_ticks,node_ticks");
   profile_enabled = true;

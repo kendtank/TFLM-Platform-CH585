@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 537" role="img" aria-labelledby="title">
+<title id="title">CH585 random_int8 算子耗时热力图</title>
+<rect width="540" height="537" fill="#fff"/>
+<g font-family="sans-serif" fill="#172036" font-size="15">
+<text x="24" y="40" font-size="23" font-weight="bold">CH585 random_int8 算子耗时热力图</text>
+<text x="24" y="86">WCH GCC 15 · -O2 · B 扩展 · 78 MHz · 量化零输入</text>
+<text x="24" y="68">第 2–6 轮均值 · ms · 颜色越深越慢</text>
+<text x="24" y="104">节点 / 算子</text>
+<text x="24" y="133">整轮 Invoke</text>
+<text x="298" y="104" text-anchor="middle">V1</text>
+<text x="298" y="133" text-anchor="middle" font-weight="bold">400.533</text>
+<text x="24" y="163">02  CONV_2D</text>
+<g><title>V1 · 节点 2: 117.065 ms · 占 Invoke 29.23%</title>
+<rect x="230" y="144" width="136" height="27" rx="4" fill="#2164a7" opacity="0.430"/>
+<text x="298" y="163" text-anchor="middle">117.065</text></g>
+<text x="24" y="195">00  CONV_2D</text>
+<g><title>V1 · 节点 0: 100.099 ms · 占 Invoke 24.99%</title>
+<rect x="230" y="176" width="136" height="27" rx="4" fill="#2164a7" opacity="0.375"/>
+<text x="298" y="195" text-anchor="middle">100.099</text></g>
+<text x="24" y="227">04  CONV_2D</text>
+<g><title>V1 · 节点 4: 65.359 ms · 占 Invoke 16.32%</title>
+<rect x="230" y="208" width="136" height="27" rx="4" fill="#2164a7" opacity="0.262"/>
+<text x="298" y="227" text-anchor="middle">65.359</text></g>
+<text x="24" y="259">01  DEPTHWISE_CONV_2D</text>
+<g><title>V1 · 节点 1: 43.251 ms · 占 Invoke 10.80%</title>
+<rect x="230" y="240" width="136" height="27" rx="4" fill="#2164a7" opacity="0.190"/>
+<text x="298" y="259" text-anchor="middle">43.251</text></g>
+<text x="24" y="291">06  CONV_2D</text>
+<g><title>V1 · 节点 6: 36.452 ms · 占 Invoke 9.10%</title>
+<rect x="230" y="272" width="136" height="27" rx="4" fill="#2164a7" opacity="0.168"/>
+<text x="298" y="291" text-anchor="middle">36.452</text></g>
+<text x="24" y="323">03  DEPTHWISE_CONV_2D</text>
+<g><title>V1 · 节点 3: 23.414 ms · 占 Invoke 5.85%</title>
+<rect x="230" y="304" width="136" height="27" rx="4" fill="#2164a7" opacity="0.126"/>
+<text x="298" y="323" text-anchor="middle">23.414</text></g>
+<text x="24" y="355">05  DEPTHWISE_CONV_2D</text>
+<g><title>V1 · 节点 5: 11.258 ms · 占 Invoke 2.81%</title>
+<rect x="230" y="336" width="136" height="27" rx="4" fill="#2164a7" opacity="0.087"/>
+<text x="298" y="355" text-anchor="middle">11.258</text></g>
+<text x="24" y="387">08  FULLY_CONNECTED</text>
+<g><title>V1 · 节点 8: 1.892 ms · 占 Invoke 0.47%</title>
+<rect x="230" y="368" width="136" height="27" rx="4" fill="#2164a7" opacity="0.056"/>
+<text x="298" y="387" text-anchor="middle">1.892</text></g>
+<text x="24" y="419">07  MEAN</text>
+<g><title>V1 · 节点 7: 1.395 ms · 占 Invoke 0.35%</title>
+<rect x="230" y="400" width="136" height="27" rx="4" fill="#2164a7" opacity="0.055"/>
+<text x="298" y="419" text-anchor="middle">1.395</text></g>
+<text x="24" y="451">09  FULLY_CONNECTED</text>
+<g><title>V1 · 节点 9: 0.122 ms · 占 Invoke 0.03%</title>
+<rect x="230" y="432" width="136" height="27" rx="4" fill="#2164a7" opacity="0.050"/>
+<text x="298" y="451" text-anchor="middle">0.122</text></g>
+<text x="24" y="483">10  LOGISTIC</text>
+<g><title>V1 · 节点 10: 0.072 ms · 占 Invoke 0.02%</title>
+<rect x="230" y="464" width="136" height="27" rx="4" fill="#2164a7" opacity="0.050"/>
+<text x="298" y="483" text-anchor="middle">0.072</text></g>
+<text x="24" y="516">V1: board_log.txt</text>
+</g>
+</svg>

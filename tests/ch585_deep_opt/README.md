@@ -17,6 +17,16 @@ picocom -b 115200 /dev/ttyACM0
 
 固件使用与既有 `bark_kernel_benchmark` 相同的优化算子组合，预热 1 次后采集第 2–6 轮，每轮输出 11 个节点的 `profile_node` 和整轮 `profile_total` CSV 行。节点计时启用时会带来少量 profiler 开销；这些数据用于确定热点和排序，整网正式性能仍需在关闭逐节点计时的 benchmark 中测量。
 
+当前默认构建已将权重和零点修正扩展到模型中的所有普通卷积节点；Depthwise 的完整窗口路径本来就采用预计算修正，边缘填充窗口仍使用有效范围内的原始偏移计算。启动行标记为 `variant=all_conv_weight_correction`。对比固件会对全部 11 个节点逐节点比较参考输出和优化输出，打印每个节点的 `max_abs_diff` 与 `mismatches`；任意 INT8 输出不同都会报错停止。之后用量化零输入分别测参考路径和优化路径，每条路径预热 1 次并统计 run 2–6，日志中分别标记为 `reference_node` 和 `profile_node`。本轮两个校验输入的 22,154 个元素均逐元素一致；对比此前相同全图 C2 内核组合，整网 Invoke 快约 3.49%。节点 6 慢约 2.82%，所以当前收益并非每层都一致。完整节点结果、有效对照和局限见 `all_conv_weight_correction/README.md` 与 `board_log.txt`。参考路径对优化路径约 5.05 倍的结果包含此前已有的多算子优化，不能单独归因于权重修正。
+
+本轮 HEX：`obj/ch585_deep_opt/O2/TFLM-Platform-CH585.hex`。重新构建：
+
+```sh
+make EXAMPLE=ch585_deep_opt DEEP_OPT_VARIANT=baseline -j6
+```
+
+最终配置热力图已由归档板测日志生成：`all_conv_weight_correction/optimized_heatmap.svg`。入口文档可直接引用此 SVG；重生成命令和节点排名见该实验目录的 README。
+
 保存完整串口日志后生成热力图和排序表：
 
 ```sh

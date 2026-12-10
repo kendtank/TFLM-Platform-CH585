@@ -1,0 +1,113 @@
+CH585 board result: all_conv_weight_correction
+compiler=WCH_GCC15 opt=O2 isa=rv32imc_zba_zbb_zbc_zbs_zicsr
+clock_hz=78000000 model=random_int8 input=quantized_zero
+
+Validation (both input sets):
+- quantized_zero: nodes=11 elements=22154; every node max_abs_diff=0, mismatches=0
+- int8_pattern: nodes=11 elements=22154; every node max_abs_diff=0, mismatches=0
+
+Reference path: warmup run 1; measured runs 2-6 identical.
+run,invoke_ticks,node_ticks
+2-6,157584362,157572384
+node,op,ticks
+0,CONV_2D,40763499
+1,DEPTHWISE_CONV_2D,18031972
+2,CONV_2D,43249896
+3,DEPTHWISE_CONV_2D,9016815
+4,CONV_2D,26570863
+5,DEPTHWISE_CONV_2D,3069645
+6,CONV_2D,14863586
+7,MEAN,1843387
+8,FULLY_CONNECTED,147611
+9,FULLY_CONNECTED,9513
+10,LOGISTIC,5597
+
+Optimized path: warmup run 1; measured runs 2-6 identical.
+run,invoke_ticks,node_ticks
+2-6,31241553,31229575
+node,op,ticks
+0,CONV_2D,7807737
+1,DEPTHWISE_CONV_2D,3373582
+2,CONV_2D,9131077
+3,DEPTHWISE_CONV_2D,1826293
+4,CONV_2D,5097991
+5,DEPTHWISE_CONV_2D,878101
+6,CONV_2D,2843286
+7,MEAN,108787
+8,FULLY_CONNECTED,147611
+9,FULLY_CONNECTED,9513
+10,LOGISTIC,5597
+
+Comparison against the previous all-node C2 optimized profile (before enabling convolution zero-point correction):
+- Invoke: 32,372,414 -> 31,241,553 ticks, 3.49% faster.
+- node 0: 8,835,407 -> 7,807,737 ticks, 11.63% faster.
+- node 2: 9,232,630 -> 9,131,077 ticks, 1.10% faster.
+- node 4: 5,177,733 -> 5,097,991 ticks, 1.54% faster.
+- node 6: 2,765,207 -> 2,843,286 ticks, 2.82% slower.
+- Depthwise nodes 1, 3, 5 and other nodes were effectively unchanged (node 10 differed by 16 ticks).
+
+Reference-to-optimized ratio is about 5.05x for Invoke. This compares the existing optimized kernel set against the official reference path; it does not isolate the weight-correction change. The direct before/after C2 comparison above is the relevant estimate of this change.
+
+
+# Heatmap parser input (optimized profile rows, repeated because runs 2-6 were identical)
+# Repeated optimized-path profile rows for heatmap.py; runs 2-6 were identical.
+profile_node,2,0,CONV_2D,7807737
+profile_node,2,1,DEPTHWISE_CONV_2D,3373582
+profile_node,2,2,CONV_2D,9131077
+profile_node,2,3,DEPTHWISE_CONV_2D,1826293
+profile_node,2,4,CONV_2D,5097991
+profile_node,2,5,DEPTHWISE_CONV_2D,878101
+profile_node,2,6,CONV_2D,2843286
+profile_node,2,7,MEAN,108787
+profile_node,2,8,FULLY_CONNECTED,147611
+profile_node,2,9,FULLY_CONNECTED,9513
+profile_node,2,10,LOGISTIC,5597
+profile_total,2,78000000,31241553,31229575
+profile_node,3,0,CONV_2D,7807737
+profile_node,3,1,DEPTHWISE_CONV_2D,3373582
+profile_node,3,2,CONV_2D,9131077
+profile_node,3,3,DEPTHWISE_CONV_2D,1826293
+profile_node,3,4,CONV_2D,5097991
+profile_node,3,5,DEPTHWISE_CONV_2D,878101
+profile_node,3,6,CONV_2D,2843286
+profile_node,3,7,MEAN,108787
+profile_node,3,8,FULLY_CONNECTED,147611
+profile_node,3,9,FULLY_CONNECTED,9513
+profile_node,3,10,LOGISTIC,5597
+profile_total,3,78000000,31241553,31229575
+profile_node,4,0,CONV_2D,7807737
+profile_node,4,1,DEPTHWISE_CONV_2D,3373582
+profile_node,4,2,CONV_2D,9131077
+profile_node,4,3,DEPTHWISE_CONV_2D,1826293
+profile_node,4,4,CONV_2D,5097991
+profile_node,4,5,DEPTHWISE_CONV_2D,878101
+profile_node,4,6,CONV_2D,2843286
+profile_node,4,7,MEAN,108787
+profile_node,4,8,FULLY_CONNECTED,147611
+profile_node,4,9,FULLY_CONNECTED,9513
+profile_node,4,10,LOGISTIC,5597
+profile_total,4,78000000,31241553,31229575
+profile_node,5,0,CONV_2D,7807737
+profile_node,5,1,DEPTHWISE_CONV_2D,3373582
+profile_node,5,2,CONV_2D,9131077
+profile_node,5,3,DEPTHWISE_CONV_2D,1826293
+profile_node,5,4,CONV_2D,5097991
+profile_node,5,5,DEPTHWISE_CONV_2D,878101
+profile_node,5,6,CONV_2D,2843286
+profile_node,5,7,MEAN,108787
+profile_node,5,8,FULLY_CONNECTED,147611
+profile_node,5,9,FULLY_CONNECTED,9513
+profile_node,5,10,LOGISTIC,5597
+profile_total,5,78000000,31241553,31229575
+profile_node,6,0,CONV_2D,7807737
+profile_node,6,1,DEPTHWISE_CONV_2D,3373582
+profile_node,6,2,CONV_2D,9131077
+profile_node,6,3,DEPTHWISE_CONV_2D,1826293
+profile_node,6,4,CONV_2D,5097991
+profile_node,6,5,DEPTHWISE_CONV_2D,878101
+profile_node,6,6,CONV_2D,2843286
+profile_node,6,7,MEAN,108787
+profile_node,6,8,FULLY_CONNECTED,147611
+profile_node,6,9,FULLY_CONNECTED,9513
+profile_node,6,10,LOGISTIC,5597
+profile_total,6,78000000,31241553,31229575

@@ -4,6 +4,7 @@
 
 // CH585 deep optimization baseline used this kernel combination in its validation firmware.
 #define CH585_DEEP_OPT_CONV_C2
+#define CH585_DEEP_OPT_CONV_ZERO_POINT
 #define CH585_DEEP_OPT_POINTWISE_UNROLL4
 #define CH585_DEEP_OPT_DEPTHWISE_ALL
 #define CH585_DEEP_OPT_DEPTHWISE_SPATIAL_PAIR
@@ -15,6 +16,7 @@
 #include "tensorflow/lite/micro/micro_mutable_op_resolver.h"
 #include "tensorflow/lite/micro/micro_time.h"
 #undef CH585_DEEP_OPT_CONV_C2
+#undef CH585_DEEP_OPT_CONV_ZERO_POINT
 #undef CH585_DEEP_OPT_POINTWISE_UNROLL4
 #undef CH585_DEEP_OPT_DEPTHWISE_ALL
 #undef CH585_DEEP_OPT_DEPTHWISE_SPATIAL_PAIR
@@ -27,6 +29,7 @@ enum class KernelSet { kReference, kOptimized, kCompare };
 inline KernelSet kernel_set = KernelSet::kReference;
 inline unsigned compared_nodes;
 inline unsigned compared_elements;
+inline const char* validation_input_name = "unknown";
 inline int8_t reference_output[6720];  // Largest Bark activation.
 inline bool profile_enabled;
 inline unsigned profile_node;
@@ -67,8 +70,20 @@ TfLiteStatus Dispatch(TfLiteContext* context, TfLiteNode* node) {
   if (reference(context, node) != kTfLiteOk) return kTfLiteError;
   std::memcpy(reference_output, output->data.int8, count);
   if (optimized(context, node) != kTfLiteOk) return kTfLiteError;
-  if (std::memcmp(reference_output, output->data.int8, count) != 0) {
-    MicroPrintf("validation: mismatch at node %u", compared_nodes);
+  int max_abs_diff = 0;
+  unsigned mismatches = 0;
+  for (int i = 0; i < count; ++i) {
+    const int diff = static_cast<int>(reference_output[i]) -
+                     static_cast<int>(output->data.int8[i]);
+    const int abs_diff = diff < 0 ? -diff : diff;
+    if (abs_diff != 0) ++mismatches;
+    if (abs_diff > max_abs_diff) max_abs_diff = abs_diff;
+  }
+  MicroPrintf("validation_node,input=%s,node=%u,op=%s,elements=%d,max_abs_diff=%d,mismatches=%u",
+              validation_input_name, index, kProfileOps[index], count,
+              max_abs_diff, mismatches);
+  if (mismatches != 0) {
+    MicroPrintf("validation: mismatch at node %u", index);
     return kTfLiteError;
   }
   ++compared_nodes;
