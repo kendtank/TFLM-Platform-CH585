@@ -17,7 +17,7 @@ C_SOURCES := $(SDK)/CH58x_sys.c $(SDK)/CH58x_clk.c $(SDK)/CH58x_usbdev.c \
              platform/ch585/usb_cdc.c platform/ch585/c_runtime_hooks.c
 ifeq ($(EXAMPLE),cdc_test)
 C_SOURCES += tests/cdc_test/main.c
-else ifneq ($(filter hello_world bark_benchmark bark_kernel_benchmark ch585_perf,$(EXAMPLE)),)
+else ifneq ($(filter hello_world bark_benchmark bark_kernel_benchmark ch585_perf ch585_deep_opt,$(EXAMPLE)),)
 INCLUDES += -Itflm -Itflm/third_party/flatbuffers/include -Itflm/third_party/kissfft
 TFLM_SOURCES := $(shell find tflm/tensorflow tflm/signal tflm/third_party -type f -name '*.cc')
 CC_SOURCES := $(filter-out tflm/tensorflow/lite/micro/debug_log.cc \
@@ -29,16 +29,45 @@ CC_SOURCES += tests/$(EXAMPLE)/main.cc models/bark/random_int8/model_int8_data.c
               models/bark/trained_int8/bark_model_data.cc
 else ifeq ($(EXAMPLE),ch585_perf)
 CC_SOURCES += tests/ch585_perf/main.cc models/bark/random_int8/model_int8_data.cc
+else ifeq ($(EXAMPLE),ch585_deep_opt)
+CC_SOURCES += tests/ch585_deep_opt/main.cc models/bark/random_int8/model_int8_data.cc
 else
 CC_SOURCES += src/hello_world/main.cc models/hello_world/hello_world_float_model_data.cc
 endif
 C_SOURCES += $(shell find tflm/third_party -type f -name '*.c')
 else
-$(error EXAMPLE must be cdc_test, hello_world, bark_benchmark, bark_kernel_benchmark or ch585_perf)
+$(error EXAMPLE must be cdc_test, hello_world, bark_benchmark, bark_kernel_benchmark, ch585_perf or ch585_deep_opt)
 endif
 
 ifeq ($(EXAMPLE),bark_kernel_benchmark)
 COMMON += -DSYSCLK_FREQ=CLK_SOURCE_HSE_PLL_78MHz -DFREQ_SYS=78000000
+endif
+
+ifeq ($(EXAMPLE),ch585_deep_opt)
+DEEP_OPT_VARIANT ?= baseline
+ifeq ($(DEEP_OPT_VARIANT),node2_quant_inline)
+COMMON += -DCH585_NODE2_INLINE_QUANT
+else ifeq ($(DEEP_OPT_VARIANT),node2_four_outputs)
+COMMON += -DCH585_NODE2_INLINE_QUANT -DCH585_NODE2_FOUR_OUTPUTS
+else ifeq ($(DEEP_OPT_VARIANT),node2_split_accum)
+COMMON += -DCH585_NODE2_INLINE_QUANT -DCH585_NODE2_SPLIT_ACCUM
+else ifeq ($(DEEP_OPT_VARIANT),node2_split_accum4)
+COMMON += -DCH585_NODE2_INLINE_QUANT -DCH585_NODE2_SPLIT_ACCUM4
+else ifeq ($(DEEP_OPT_VARIANT),node2_split_accum4_full)
+COMMON += -DCH585_NODE2_INLINE_QUANT -DCH585_NODE2_SPLIT_ACCUM4_FULL
+else ifeq ($(DEEP_OPT_VARIANT),node2_weight_correction)
+COMMON += -DCH585_NODE2_INLINE_QUANT -DCH585_NODE2_SPLIT_ACCUM4_FULL -DCH585_NODE2_WEIGHT_CORRECTION
+else ifeq ($(DEEP_OPT_VARIANT),baseline)
+else
+$(error DEEP_OPT_VARIANT must be baseline, node2_quant_inline, node2_four_outputs, node2_split_accum, node2_split_accum4, node2_split_accum4_full or node2_weight_correction)
+endif
+OPT := O2
+ARCH := -march=rv32imc_zba_zbb_zbc_zbs_zicsr -mabi=ilp32
+COMMON += -DSYSCLK_FREQ=CLK_SOURCE_HSE_PLL_78MHz -DFREQ_SYS=78000000
+OBJDIR := $(if $(filter baseline,$(DEEP_OPT_VARIANT)),obj/$(EXAMPLE)/O2,obj/$(EXAMPLE)/$(DEEP_OPT_VARIANT)/O2)
+CLEAN_DIR := obj/$(EXAMPLE)
+ELF := $(OBJDIR)/$(PROJECT).elf
+HEX := $(ELF:.elf=.hex)
 endif
 
 ifeq ($(EXAMPLE),ch585_perf)

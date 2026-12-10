@@ -1,0 +1,12 @@
+# CH585, WCH GCC 15, -O2, RV32IMC + Zba/Zbb/Zbc/Zbs, 78 MHz
+# random_int8, quantized_zero; run 2-6. Both validation inputs passed.
+
+node2_quant_inline:
+node2_ticks=9078316
+invoke_ticks=32218100
+
+node2_split_accum:
+node2_ticks=9501399
+invoke_ticks=32639041
+
+# Split variant: node 2 +4.66%, Invoke +1.31%; negative result.

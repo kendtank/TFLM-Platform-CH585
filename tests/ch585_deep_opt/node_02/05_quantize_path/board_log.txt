@@ -1,0 +1,14 @@
+# 用户提供的 CH585 串口板测日志摘要
+# variant=node2_quant_inline 和 baseline 均为 run 2-6；各轮完全相同。
+# 78 MHz / O2 / rv32imc_zba_zbb_zbc_zbs_zicsr / random_int8 / quantized_zero
+# 两输入(validation quantized_zero, int8_pattern) 均为 11 nodes, 22154 elements pass。
+
+node2_quant_inline:
+node2_ticks=9078316
+invoke_ticks=32218100
+node2_quant_inline:end
+
+baseline:
+node2_ticks=9232630
+invoke_ticks=32372414
+baseline:end

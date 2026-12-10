@@ -1,0 +1,14 @@
+# CH585, WCH GCC 15, -O2, RV32IMC + Zba/Zbb/Zbc/Zbs, 78 MHz
+# random_int8, quantized_zero; run 2-6. Both validation inputs passed.
+# Comparison: node2_quant_inline, same setup and run range.
+
+node2_quant_inline:
+node2_ticks=9078316
+invoke_ticks=32218100
+
+node2_four_outputs:
+node2_ticks=9162909
+invoke_ticks=32302693
+
+# Four-output grouping vs two-output quant-inline: node 2 +0.93% ticks;
+# Invoke +0.26% ticks. Negative result; do not select as faster variant.

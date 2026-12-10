@@ -1,0 +1,14 @@
+# CH585, WCH GCC 15, -O2, RV32IMC + Zba/Zbb/Zbc/Zbs, 78 MHz
+# random_int8, quantized_zero; warmup 1, measured runs 2-6.
+# Validation passed: quantized_zero and int8_pattern, 11 nodes / 22154 elements.
+
+node2_quant_inline (control):
+node2_ticks=9078316
+invoke_ticks=32218100
+
+node2_split_accum4_full:
+node2_ticks=8716864
+invoke_ticks=31854506
+
+# Full-unroll vs quant-inline: node 2 -361452 ticks (-3.98%);
+# Invoke -363594 ticks (-1.13%).
