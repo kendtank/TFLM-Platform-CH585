@@ -219,6 +219,8 @@ __highcode_init:
     ori t0, t0, 3
 	csrw mtvec, t0
 
+	call __libc_init_array
+
 	la t0, main
 	csrw mepc, t0
 	
