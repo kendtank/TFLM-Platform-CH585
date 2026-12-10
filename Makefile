@@ -55,11 +55,15 @@ else ifeq ($(DEEP_OPT_VARIANT),node2_split_accum4)
 COMMON += -DCH585_NODE2_INLINE_QUANT -DCH585_NODE2_SPLIT_ACCUM4
 else ifeq ($(DEEP_OPT_VARIANT),node2_split_accum4_full)
 COMMON += -DCH585_NODE2_INLINE_QUANT -DCH585_NODE2_SPLIT_ACCUM4_FULL
+else ifeq ($(DEEP_OPT_VARIANT),node2_weight_correction_asm_split)
+COMMON += -DCH585_NODE2_INLINE_QUANT -DCH585_NODE2_SPLIT_ACCUM4_FULL -DCH585_NODE2_WEIGHT_CORRECTION -DCH585_NODE2_INLINE_ASM_SPLIT
+else ifeq ($(DEEP_OPT_VARIANT),node2_weight_correction_asm)
+COMMON += -DCH585_NODE2_INLINE_QUANT -DCH585_NODE2_SPLIT_ACCUM4_FULL -DCH585_NODE2_WEIGHT_CORRECTION -DCH585_NODE2_INLINE_ASM
 else ifeq ($(DEEP_OPT_VARIANT),node2_weight_correction)
 COMMON += -DCH585_NODE2_INLINE_QUANT -DCH585_NODE2_SPLIT_ACCUM4_FULL -DCH585_NODE2_WEIGHT_CORRECTION
 else ifeq ($(DEEP_OPT_VARIANT),baseline)
 else
-$(error DEEP_OPT_VARIANT must be baseline, node2_quant_inline, node2_four_outputs, node2_split_accum, node2_split_accum4, node2_split_accum4_full or node2_weight_correction)
+$(error DEEP_OPT_VARIANT must be baseline, node2_quant_inline, node2_four_outputs, node2_split_accum, node2_split_accum4, node2_split_accum4_full, node2_weight_correction, node2_weight_correction_asm or node2_weight_correction_asm_split)
 endif
 OPT := O2
 ARCH := -march=rv32imc_zba_zbb_zbc_zbs_zicsr -mabi=ilp32

@@ -1,0 +1,29 @@
+CH585 board result: node2_weight_correction_asm
+compiler=WCH_GCC15 opt=O2 isa=rv32imc_zba_zbb_zbc_zbs_zicsr
+clock_hz=78000000 model=random_int8 input=quantized_zero
+
+validation=pass input=quantized_zero nodes=11 elements=22154
+validation=pass input=int8_pattern nodes=11 elements=22154
+warmup=done run=1
+
+All measured runs 2-6 were identical:
+run,invoke_ticks,node_ticks
+2-6,31745340,31733378
+
+node,op,ticks (same in runs 2-6)
+0,CONV_2D,8835415
+1,DEPTHWISE_CONV_2D,3392881
+2,CONV_2D,8607698
+3,DEPTHWISE_CONV_2D,1832279
+4,CONV_2D,5140359
+5,DEPTHWISE_CONV_2D,859798
+6,CONV_2D,2793677
+7,MEAN,108566
+8,FULLY_CONNECTED,147611
+9,FULLY_CONNECTED,9513
+10,LOGISTIC,5581
+
+Comparison: node2_weight_correction C++
+node2 C++=8542963 ticks; assembly=8607698 ticks; assembly slower by 64735 ticks (0.758%, about 0.830 ms).
+Invoke C++=31682747 ticks; assembly=31745340 ticks; assembly slower by 62593 ticks (0.198%, about 0.802 ms).
+Conclusion: correctness passed, but this inline-assembly candidate did not beat the C++ implementation.

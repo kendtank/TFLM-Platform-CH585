@@ -8,6 +8,12 @@
 #ifdef CH585_NODE2_INLINE_QUANT
 #include "node_02/05_quantize_path/quantize_inline.h"
 #endif
+#ifdef CH585_NODE2_INLINE_ASM
+#include "node_02/04_inline_asm/node2_dot_asm.h"
+#endif
+#ifdef CH585_NODE2_INLINE_ASM_SPLIT
+#include "node_02/04_inline_asm/01_split_loads_accumulators/node2_dot_asm_split.h"
+#endif
 
 namespace pointwise {
 
@@ -263,6 +269,16 @@ TfLiteStatus EvalConv(TfLiteContext* context, TfLiteNode* node) {
 #endif
 #ifdef CH585_NODE2_SPLIT_ACCUM4_FULL
           if constexpr (Node == 2) {
+#ifdef CH585_NODE2_INLINE_ASM_SPLIT
+            ch585_node2_asm_split::DotPair12Split(
+                input_pixel, weights0, weights1, node2_correction[channel],
+                node2_correction[channel + 1], acc0, acc1);
+#elif defined(CH585_NODE2_INLINE_ASM)
+            ch585_node2_asm::DotPair12(input_pixel, weights0, weights1,
+                                       node2_correction[channel],
+                                       node2_correction[channel + 1], acc0,
+                                       acc1);
+#else
 #ifdef CH585_NODE2_WEIGHT_CORRECTION
             int32_t acc0_even = node2_correction[channel];
             int32_t acc0_odd = 0;
@@ -293,6 +309,7 @@ TfLiteStatus EvalConv(TfLiteContext* context, TfLiteNode* node) {
             accumulate_four(8);
             acc0 = acc0_even + acc0_odd;
             acc1 = acc1_even + acc1_odd;
+#endif  // CH585_NODE2_INLINE_ASM
           } else {
 #endif
 #ifdef CH585_NODE2_SPLIT_ACCUM4

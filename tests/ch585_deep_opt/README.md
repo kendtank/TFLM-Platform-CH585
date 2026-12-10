@@ -35,7 +35,7 @@ python3 tests/ch585_deep_opt/heatmap.py build/ch585-deep-opt/random-int8-profile
 
 ## 节点 2 实验
 
-节点 2 的结果索引位于 `node_02/README.md`。量化内联实验 `node2_quant_inline` 是固定对照；当前最快 C++ 实现是 `node2_weight_correction`，节点 2 比固定对照快约 5.90%，Invoke 快约 1.66%，两种校验输入均通过。相对上一最佳 `node2_split_accum4_full`，节点 2 快约 1.99%，Invoke 快约 0.54%。板测明细见 `node_02/README.md`。下一阶段可评估节点 2 内层点积的手写汇编候选，当前尚未实现或测试。
+节点 2 的结果索引位于 `node_02/README.md`。量化内联实验 `node2_quant_inline` 是固定对照；当前最快 C++ 实现是 `node2_weight_correction`，节点 2 比固定对照快约 5.90%，Invoke 快约 1.66%，两种校验输入均通过。相对上一最佳 `node2_split_accum4_full`，节点 2 快约 1.99%，Invoke 快约 0.54%。板测明细见 `node_02/README.md`。节点 2 的内联汇编候选 `node2_weight_correction_asm` 已通过两组输入校验，但比当前最快 C++ 慢约 0.76%（节点 2）和 0.20%（Invoke），作为负结果归档；当前最快仍是 `node2_weight_correction`。首个汇编变体已完成板测且结果略慢；第二个汇编候选 `node2_weight_correction_asm_split` 采用偶/奇累加链和成对预加载，也已通过校验但比 C++ 慢约 2.54%（节点 2）和 0.68%（Invoke）。两轮汇编结果汇总见 `node_02/04_inline_asm/README.md`。
 
 ## 实验文件
 

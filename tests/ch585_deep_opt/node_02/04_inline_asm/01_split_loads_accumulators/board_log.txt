@@ -1,0 +1,30 @@
+CH585 board result: node2_weight_correction_asm_split
+compiler=WCH_GCC15 opt=O2 isa=rv32imc_zba_zbb_zbc_zbs_zicsr
+clock_hz=78000000 model=random_int8 input=quantized_zero
+
+validation=pass input=quantized_zero nodes=11 elements=22154
+validation=pass input=int8_pattern nodes=11 elements=22154
+warmup=done run=1
+
+All measured runs 2-6 were identical:
+run,invoke_ticks,node_ticks
+2-6,31899534,31887565
+
+node,op,ticks (same in runs 2-6)
+0,CONV_2D,8835407
+1,DEPTHWISE_CONV_2D,3393582
+2,CONV_2D,8759750
+3,DEPTHWISE_CONV_2D,1826293
+4,CONV_2D,5177733
+5,DEPTHWISE_CONV_2D,878101
+6,CONV_2D,2765207
+7,MEAN,108787
+8,FULLY_CONNECTED,147611
+9,FULLY_CONNECTED,9513
+10,LOGISTIC,5581
+
+Comparison: node2_weight_correction C++
+node2 C++=8542963 ticks; assembly=8759750 ticks; assembly slower by 216787 ticks (2.538%).
+Invoke C++=31682747 ticks; assembly=31899534 ticks; assembly slower by 216787 ticks (0.684%).
+Consistency note: the pasted node rows sum to 31907565 ticks, which is 20000 above the firmware-reported node_ticks=31887565. The node 1 row in the pasted log is 3393582; if it was intended to be 3373582, the rows reconcile. Node 2 and Invoke values above are taken directly from the firmware output.
+Conclusion: correctness passed, but this inline-assembly candidate did not beat the C++ implementation.

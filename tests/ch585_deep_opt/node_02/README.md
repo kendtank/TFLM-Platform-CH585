@@ -11,7 +11,9 @@
 | `03_cpp_loop_variants/01_split_accumulators/` | `node2_split_accum` | 节点 2 慢约 4.66% | 负结果，归档 |
 | `03_cpp_loop_variants/02_split_accumulators_unroll4/` | `node2_split_accum4` | 节点 2 快约 0.75% | 正结果，保留对照 |
 | `03_cpp_loop_variants/03_split_accumulators_full_unroll/` | `node2_split_accum4_full` | 节点 2 快约 3.98%；Invoke 快约 1.13% | 两种输入校验通过；此前最佳 C++ 版本 |
-| `04_cpp_weight_correction/` | `node2_weight_correction` | 节点 2 快约 5.90%；Invoke 快约 1.66% | 当前最快 C++ 版本；两种输入校验通过 |
+| `04_cpp_weight_correction/` | `node2_weight_correction` | 节点 2 快约 5.90%；Invoke 快约 1.66% | 当前最快版本；两种输入校验通过 |
+| `04_inline_asm/` | `node2_weight_correction_asm` | 比 C++ 慢约 0.76%；Invoke 慢约 0.20% | 两种输入校验通过；性能负结果，已归档 |
+| `04_inline_asm/01_split_loads_accumulators/` | `node2_weight_correction_asm_split` | 比 C++ 慢约 2.54%；Invoke 慢约 0.68% | 两种输入校验通过；性能负结果，已归档 |
 
 各变体的结果与记录位置列在对应实验目录的 README 中。
 
@@ -21,6 +23,8 @@
 
 固定对照 `node2_quant_inline` 的实验目录为 `05_quantize_path/`，HEX 为 `obj/ch585_deep_opt/node2_quant_inline/O2/TFLM-Platform-CH585.hex`。当前最快版本的 HEX 为 `obj/ch585_deep_opt/node2_weight_correction/O2/TFLM-Platform-CH585.hex`。
 
-## 下一步建议
+## 汇编候选结果
 
-C++ 搜索目前找到一个通过校验且有稳定收益的实现。下一阶段可以考虑把节点 2 的内层 12 项点积写成独立 RISC-V 汇编候选，与当前 C++ 最快版本逐节点对照；汇编实验应放进新目录，保留 C++ 版本作为正确性基准和回退点。先做汇编实现与编译产物检查，再由板测决定是否保留；尚未开始汇编实现或测试。
+`node2_weight_correction_asm` 已通过两种输入的逐节点校验，但慢于当前最快 C++ 版：节点 2 多 64,735 ticks（约 0.76%），Invoke 多 62,593 ticks（约 0.20%）。run 2–6 数据一致。完整摘要见 `04_inline_asm/board_log.txt`；当前最快版本仍为 `node2_weight_correction`。
+
+第二个候选 `node2_weight_correction_asm_split` 已完成板测；详细结果见 `04_inline_asm/01_split_loads_accumulators/README.md`。两轮汇编实验汇总见 `04_inline_asm/README.md`。

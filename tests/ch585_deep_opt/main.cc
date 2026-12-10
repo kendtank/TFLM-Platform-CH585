@@ -41,7 +41,13 @@ unsigned long Micros(uint64_t ticks) {
 
 bool Run() {
   const uint32_t clock_hz = tflite::ticks_per_second();
-#ifdef CH585_NODE2_FOUR_OUTPUTS
+#ifdef CH585_NODE2_INLINE_ASM_SPLIT
+  MicroPrintf("ch585_deep_opt variant=node2_weight_correction_asm_split model=random_int8 clock_hz=%lu",
+              static_cast<unsigned long>(clock_hz));
+#elif defined(CH585_NODE2_INLINE_ASM)
+  MicroPrintf("ch585_deep_opt variant=node2_weight_correction_asm model=random_int8 clock_hz=%lu",
+              static_cast<unsigned long>(clock_hz));
+#elif defined(CH585_NODE2_FOUR_OUTPUTS)
   MicroPrintf("ch585_deep_opt variant=node2_four_outputs model=random_int8 clock_hz=%lu",
               static_cast<unsigned long>(clock_hz));
 #elif defined(CH585_NODE2_WEIGHT_CORRECTION)
