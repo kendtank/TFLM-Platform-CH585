@@ -1,0 +1,77 @@
+#pragma once
+
+#include <cstring>
+
+// CH582F 604aff1 used this kernel combination in its validation firmware.
+#define CH582F_CONV_C2
+#define CH582F_POINTWISE_UNROLL4
+#define CH582F_DEPTHWISE_ALL
+#define CH582F_DEPTHWISE_SPATIAL_PAIR
+#define CH582F_POINTWISE_MODE 1
+#define CH582F_MEAN_NODE7 1
+#include "depthwise_fast.h"
+#include "mean_fast.h"
+#include "pointwise_conv.h"
+#include "tensorflow/lite/micro/micro_mutable_op_resolver.h"
+#undef CH582F_CONV_C2
+#undef CH582F_POINTWISE_UNROLL4
+#undef CH582F_DEPTHWISE_ALL
+#undef CH582F_DEPTHWISE_SPATIAL_PAIR
+#undef CH582F_POINTWISE_MODE
+#undef CH582F_MEAN_NODE7
+
+namespace bark_kernel_benchmark {
+using Resolver = tflite::MicroMutableOpResolver<5>;
+enum class KernelSet { kReference, kOptimized, kCompare };
+inline KernelSet kernel_set = KernelSet::kReference;
+inline unsigned compared_nodes;
+inline unsigned compared_elements;
+inline int8_t reference_output[6720];  // Largest Bark activation.
+
+using Invoke = TfLiteStatus (*)(TfLiteContext*, TfLiteNode*);
+template <TFLMRegistration (*Register)(), Invoke Optimized = nullptr>
+TfLiteStatus Dispatch(TfLiteContext* context, TfLiteNode* node) {
+  using namespace tflite::micro;
+  const Invoke reference = Register().invoke;
+  const Invoke optimized = Optimized ? Optimized : reference;
+  if (kernel_set == KernelSet::kReference) return reference(context, node);
+  if (kernel_set == KernelSet::kOptimized) return optimized(context, node);
+
+  if (node->outputs->size != 1) return kTfLiteError;
+  const auto* output = GetEvalOutput(context, node, 0);
+  const int count = GetTensorShape(output).FlatSize();
+  if (output->type != kTfLiteInt8 || count <= 0 ||
+      count > static_cast<int>(sizeof(reference_output))) return kTfLiteError;
+  for (int i = 0; i < node->inputs->size; ++i) {
+    const int index = node->inputs->data[i];
+    if (index >= 0 && context->GetEvalTensor(context, index)->data.raw ==
+                          output->data.raw) return kTfLiteError;
+  }
+  if (reference(context, node) != kTfLiteOk) return kTfLiteError;
+  std::memcpy(reference_output, output->data.int8, count);
+  if (optimized(context, node) != kTfLiteOk) return kTfLiteError;
+  if (std::memcmp(reference_output, output->data.int8, count) != 0) {
+    MicroPrintf("validation: mismatch at node %u", compared_nodes);
+    return kTfLiteError;
+  }
+  ++compared_nodes;
+  compared_elements += count;
+  return kTfLiteOk;
+}
+
+template <TFLMRegistration (*Register)(), Invoke Optimized = nullptr>
+TFLMRegistration Registration() {
+  auto registration = Register();
+  registration.invoke = Dispatch<Register, Optimized>;
+  return registration;
+}
+
+inline bool RegisterKernels(Resolver& resolver) {
+  using namespace tflite;
+  return resolver.AddConv2D(Registration<Register_CONV_2D, pointwise::Eval<false>>()) == kTfLiteOk &&
+         resolver.AddDepthwiseConv2D(Registration<Register_DEPTHWISE_CONV_2D, depthwise_fast::Eval<false>>()) == kTfLiteOk &&
+         resolver.AddMean(Registration<Register_MEAN, mean_fast::Eval<false>>()) == kTfLiteOk &&
+         resolver.AddFullyConnected(Registration<Register_FULLY_CONNECTED>()) == kTfLiteOk &&
+         resolver.AddLogistic(Registration<Register_LOGISTIC>()) == kTfLiteOk;
+}
+}  // namespace bark_kernel_benchmark
