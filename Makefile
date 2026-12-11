@@ -2,6 +2,9 @@ PROJECT := TFLM-Platform-CH585
 CLEAN_DIR := $(if $(filter command line,$(origin EXAMPLE)),obj/$(EXAMPLE),obj)
 EXAMPLE ?= hello_world
 OPT ?= Os
+ifeq ($(EXAMPLE),ch585_memory)
+OPT := O2
+endif
 TOOLCHAIN ?= /usr/share/MRS3/MRS-linux-x64/resources/app/resources/linux/components/WCH/Toolchain/RISC-V Embedded GCC15
 PREFIX := $(TOOLCHAIN)/bin/riscv32-wch-elf-
 ARCH := -march=rv32imc_zba_zbb_zbc_zbs_zicsr -mabi=ilp32
@@ -17,7 +20,7 @@ C_SOURCES := $(SDK)/CH58x_sys.c $(SDK)/CH58x_clk.c $(SDK)/CH58x_usbdev.c \
              platform/ch585/usb_cdc.c platform/ch585/c_runtime_hooks.c
 ifeq ($(EXAMPLE),cdc_test)
 C_SOURCES += tests/cdc_test/main.c
-else ifneq ($(filter hello_world bark_benchmark bark_kernel_benchmark ch585_perf ch585_deep_opt,$(EXAMPLE)),)
+else ifneq ($(filter hello_world bark_benchmark bark_kernel_benchmark ch585_perf ch585_deep_opt ch585_memory,$(EXAMPLE)),)
 INCLUDES += -Itflm -Itflm/third_party/flatbuffers/include -Itflm/third_party/kissfft
 TFLM_SOURCES := $(shell find tflm/tensorflow tflm/signal tflm/third_party -type f -name '*.cc')
 CC_SOURCES := $(filter-out tflm/tensorflow/lite/micro/debug_log.cc \
@@ -29,6 +32,9 @@ CC_SOURCES += tests/$(EXAMPLE)/main.cc models/bark/random_int8/model_int8_data.c
               models/bark/trained_int8/bark_model_data.cc
 else ifeq ($(EXAMPLE),ch585_perf)
 CC_SOURCES += tests/ch585_perf/main.cc models/bark/random_int8/model_int8_data.cc
+else ifeq ($(EXAMPLE),ch585_memory)
+C_SOURCES += $(SDK)/CH58x_pwr.c
+CC_SOURCES += tests/ch585_memory/main.cc models/bark/random_int8/model_int8_data.cc
 else ifeq ($(EXAMPLE),ch585_deep_opt)
 CC_SOURCES += tests/ch585_deep_opt/main.cc models/bark/random_int8/model_int8_data.cc
 else
@@ -36,10 +42,10 @@ CC_SOURCES += src/hello_world/main.cc models/hello_world/hello_world_float_model
 endif
 C_SOURCES += $(shell find tflm/third_party -type f -name '*.c')
 else
-$(error EXAMPLE must be cdc_test, hello_world, bark_benchmark, bark_kernel_benchmark, ch585_perf or ch585_deep_opt)
+$(error EXAMPLE must be cdc_test, hello_world, bark_benchmark, bark_kernel_benchmark, ch585_perf, ch585_deep_opt or ch585_memory)
 endif
 
-ifeq ($(EXAMPLE),bark_kernel_benchmark)
+ifneq ($(filter bark_kernel_benchmark ch585_memory,$(EXAMPLE)),)
 COMMON += -DSYSCLK_FREQ=CLK_SOURCE_HSE_PLL_78MHz -DFREQ_SYS=78000000
 endif
 

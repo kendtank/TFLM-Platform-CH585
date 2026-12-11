@@ -1,0 +1,51 @@
+ch585_memory clock_hz=78000000 clk_sys=0x0344 flash_cfg=0x01 flash_sck=0x00
+safe_clk=0x00 lcd_cmd=0x00 lcd_enable_bits=0x00
+group=A nfc_off=0 model_addr=0x0001bdb0
+sample,A,1,32530326
+sample,A,2,32530326
+sample,A,3,32530326
+sample,A,4,32530326
+sample,A,5,32530326
+sample,A,6,32530326
+sample,A,7,32530326
+sample,A,8,32530326
+sample,A,9,32530326
+sample,A,10,32530326
+result,A,median_ticks=32530326,min_ticks=32530326,max_ticks=32530326,output=0
+group=B nfc_off=0 model_addr=0x20001380
+sample,B,1,20738814
+sample,B,2,20738814
+sample,B,3,20738814
+sample,B,4,20738814
+sample,B,5,20738814
+sample,B,6,20738814
+sample,B,7,20738814
+sample,B,8,20738814
+sample,B,9,20738814
+sample,B,10,20738814
+result,B,median_ticks=20738814,min_ticks=20738814,max_ticks=20738814,output=0
+group=C nfc_off=1 model_addr=0x0001bdb0
+sample,C,1,32530326
+sample,C,2,32530326
+sample,C,3,32530326
+sample,C,4,32530326
+sample,C,5,32530326
+sample,C,6,32530326
+sample,C,7,32530326
+sample,C,8,32530326
+sample,C,9,32530326
+sample,C,10,32530326
+result,C,median_ticks=32530326,min_ticks=32530326,max_ticks=32530326,output=0
+group=A_repeat nfc_off=0 model_addr=0x0001bdb0
+sample,A_repeat,1,32530326
+sample,A_repeat,2,32530326
+sample,A_repeat,3,32530326
+sample,A_repeat,4,32530326
+sample,A_repeat,5,32530326
+sample,A_repeat,6,32530326
+sample,A_repeat,7,32530326
+sample,A_repeat,8,32530326
+sample,A_repeat,9,32530326
+sample,A_repeat,10,32530326
+result,A_repeat,median_ticks=32530326,min_ticks=32530326,max_ticks=32530326,output=0
+ch585_memory: done

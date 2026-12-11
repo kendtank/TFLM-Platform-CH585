@@ -1,0 +1,69 @@
+ch585_memory clock_hz=78000000 clk_sys=0x0344 flash_cfg=0x01 flash_sck=0x00
+safe_clk=0x00 lcd_cmd=0x00 lcd_enable_bits=0x00
+dependent_read_loads=32768
+reads,1,flash_ticks=983091,sram_ticks=196610
+reads,2,flash_ticks=983091,sram_ticks=196610
+reads,3,flash_ticks=983093,sram_ticks=196610
+group=A nfc_off=0 model_addr=0x0001d030
+sample,A,1,32381890
+sample,A,2,32381890
+sample,A,3,32381890
+sample,A,4,32381890
+sample,A,5,32381890
+sample,A,6,32381890
+sample,A,7,32381890
+sample,A,8,32381890
+sample,A,9,32381890
+sample,A,10,32381890
+result,A,median_ticks=32381890,min_ticks=32381890,max_ticks=32381890,output=0
+group=B nfc_off=0 model_addr=0x200023a0
+sample,B,1,20597313
+sample,B,2,20597313
+sample,B,3,20597313
+sample,B,4,20597313
+sample,B,5,20597313
+sample,B,6,20597313
+sample,B,7,20597313
+sample,B,8,20597313
+sample,B,9,20597313
+sample,B,10,20597313
+result,B,median_ticks=20597313,min_ticks=20597313,max_ticks=20597313,output=0
+group=C nfc_off=1 model_addr=0x0001d030
+sample,C,1,32381890
+sample,C,2,32381890
+sample,C,3,32381890
+sample,C,4,32381890
+sample,C,5,32381890
+sample,C,6,32381890
+sample,C,7,32381890
+sample,C,8,32381890
+sample,C,9,32381890
+sample,C,10,32381890
+result,C,median_ticks=32381890,min_ticks=32381890,max_ticks=32381890,output=0
+lcd_clock_gate_before=0x00
+lcd_clock_gate_during=0x40
+group=LCD_clock_off nfc_off=0 model_addr=0x0001d030
+sample,LCD_clock_off,1,32381890
+sample,LCD_clock_off,2,32381890
+sample,LCD_clock_off,3,32381890
+sample,LCD_clock_off,4,32381890
+sample,LCD_clock_off,5,32381890
+sample,LCD_clock_off,6,32381890
+sample,LCD_clock_off,7,32381890
+sample,LCD_clock_off,8,32381890
+sample,LCD_clock_off,9,32381890
+sample,LCD_clock_off,10,32381890
+result,LCD_clock_off,median_ticks=32381890,min_ticks=32381890,max_ticks=32381890,output=0
+group=A_repeat nfc_off=0 model_addr=0x0001d030
+sample,A_repeat,1,32381890
+sample,A_repeat,2,32381890
+sample,A_repeat,3,32381890
+sample,A_repeat,4,32381890
+sample,A_repeat,5,32381890
+sample,A_repeat,6,32381890
+sample,A_repeat,7,32381890
+sample,A_repeat,8,32381890
+sample,A_repeat,9,32381890
+sample,A_repeat,10,32381890
+result,A_repeat,median_ticks=32381890,min_ticks=32381890,max_ticks=32381890,output=0
+ch585_memory: done
